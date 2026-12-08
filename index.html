@@ -179,6 +179,8 @@
 
         .result.is-error .result-msg { color: var(--err); }
 
+        .result-detail { margin: 6px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+
         .result-note { margin: 10px 0 0; font-size: 13px; color: var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 8px; }
 
         .ids { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -421,6 +423,7 @@
                 fetch_failed: 'Không kết nối được tới Facebook. Kiểm tra mạng rồi thử lại.',
                 left_facebook: 'Link này chuyển hướng ra ngoài Facebook nên không có ID.',
                 server: 'Máy chủ không phản hồi. Thử lại sau; nếu đang chạy trên máy thì kiểm tra cửa sổ start.bat còn mở không.',
+                noid: 'Facebook có trả về trang nhưng không tìm thấy ID trong đó.',
                 locked: 'Chưa có mã truy cập đúng. Bấm Lấy ID lần nữa để nhập lại mã.',
                 partial: 'Chưa lấy được đầy đủ. Facebook không trả thêm thông tin cho link này khi chưa đăng nhập.',
                 partialOffline: 'Mới đọc được phần có sẵn trong link. Chạy start.bat để tra phần còn lại.'
@@ -601,11 +604,12 @@
                         root.appendChild(ids);
                         if (note) root.appendChild(el('p', 'result-note', note));
                     },
-                    fail: function (msg) {
+                    fail: function (msg, detail) {
                         root.classList.add('is-error');
                         tag.className = 'tag err';
                         tag.textContent = 'Không lấy được';
                         root.appendChild(el('p', 'result-msg', msg));
+                        if (detail) root.appendChild(el('p', 'result-detail', detail));
                     }
                 };
             }
@@ -649,7 +653,10 @@
                             return true;
                         }
                         var m = merge(r, d);
-                        if (!hasAny(m)) row.fail(MESSAGES.login);
+                        if (!hasAny(m)) {
+                            var detail = 'Chi tiết: HTTP ' + d.status + ' · ' + (d.size || 0) + ' ký tự · tiêu đề “' + (d.title || '') + '” · ' + (d.finalUrl || '');
+                            row.fail(m.loginWall ? MESSAGES.login : MESSAGES.noid, detail);
+                        }
                         else row.done(m, isComplete(m) ? '' : (m.loginWall ? MESSAGES.login : MESSAGES.partial));
                         return true;
                     })

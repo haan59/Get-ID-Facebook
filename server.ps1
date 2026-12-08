@@ -108,9 +108,14 @@ function Resolve-Link([string]$link) {
         return @{ ok = $false; error = 'left_facebook'; finalUrl = $final.AbsoluteUri }
     }
 
+    $title = [regex]::Match($html, '<title[^>]*>([^<]*)').Groups[1].Value.Trim()
+    if ($title.Length -gt 120) { $title = $title.Substring(0, 120) }
+
     return @{
         ok       = $true
         status   = $status
+        size     = $html.Length
+        title    = $title
         finalUrl = $final.AbsoluteUri
         ogUrl    = (Find-Meta $html 'og:url')
         appUrl   = (Find-Meta $html 'al:android:url')

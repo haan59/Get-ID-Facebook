@@ -96,6 +96,8 @@ async function resolveLink(link) {
                 ok: true,
                 status: resp.status,
                 finalUrl: url.href,
+                size: html.length,
+                title: ((html.match(/<title[^>]*>([^<]*)/i) || [])[1] || '').trim().slice(0, 120),
                 ogUrl: findMeta(html, 'og:url'),
                 appUrl: findMeta(html, 'al:android:url'),
                 html: {
