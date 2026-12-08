@@ -176,6 +176,15 @@ try {
             } elseif ($path -eq '/' -or $path -eq '/index.html') {
                 $bytes = [IO.File]::ReadAllBytes((Join-Path $root 'index.html'))
                 Send-Bytes $ctx $bytes 'text/html; charset=utf-8'
+            } elseif ($path -match '^/[A-Za-z0-9._-]+\.(png|jpg|svg|webp|ico)$') {
+                # Images next to index.html (logo, favicon). The pattern allows no sub-folders.
+                $file = Join-Path $root $path.TrimStart('/')
+                if (Test-Path -LiteralPath $file -PathType Leaf) {
+                    $mime = @{ png = 'image/png'; jpg = 'image/jpeg'; svg = 'image/svg+xml'; webp = 'image/webp'; ico = 'image/x-icon' }[$Matches[1]]
+                    Send-Bytes $ctx ([IO.File]::ReadAllBytes($file)) $mime
+                } else {
+                    Send-Json $ctx @{ ok = $false; error = 'not_found' } 404
+                }
             } elseif ($path -eq '/api/ping') {
                 Send-Json $ctx @{ ok = $true }
             } elseif ($path -eq '/api/resolve') {

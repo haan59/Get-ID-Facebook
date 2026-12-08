@@ -8,6 +8,8 @@
     <meta name="description"
         content="Công cụ riêng để lấy ID bài viết, ID trang, ID nhóm Facebook từ link. Chạy ngay trên máy của bạn.">
     <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="cropped-ICON-192x192.png">
+    <link rel="apple-touch-icon" href="cropped-ICON-192x192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -105,6 +107,35 @@
             font-weight: 800;
             font-size: 20px;
             color: var(--navy);
+        }
+
+        /* The logo file has wide empty margins; cover + fixed box crops them off. */
+        .brand-logo {
+            display: block;
+            width: 172px;
+            height: 44px;
+            object-fit: cover;
+        }
+
+        .brand-tool {
+            padding-left: 14px;
+            border-left: 1px solid var(--line);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-brand img {
+            width: 36px;
+            height: 36px;
+            margin: -6px 0;
         }
 
         .brand-mark {
@@ -693,6 +724,10 @@
                 margin-left: auto;
             }
 
+            .brand-tool {
+                display: none;
+            }
+
             .hero {
                 padding: 36px 0 44px;
             }
@@ -725,7 +760,10 @@
 <body>
     <header class="site-header">
         <div class="wrap">
-            <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">HA</span>Đông Đô IVF Center</a>
+            <a class="brand" href="#top">
+                <img class="brand-logo" src="DongDo-IVF-Center---Logo.png" alt="Đông Đô IVF Center" width="172" height="44">
+                <span class="brand-tool">Lấy ID Facebook</span>
+            </a>
             <nav class="nav" aria-label="Điều hướng">
                 <a href="#cong-cu">Công cụ</a>
                 <a href="#cach-dung">Cách dùng</a>
@@ -885,7 +923,7 @@
 
     <footer class="site-footer">
         <div class="wrap">
-            <span>IDFB · Công cụ get ID FB cho Đông Đô IVF Center.</span>
+            <span class="footer-brand"><img src="cropped-ICON-192x192.png" alt="" width="36" height="36">IDFB · Công cụ get ID FB cho Đông Đô IVF Center.</span>
             <span>Không liên kết với Facebook hay Meta.</span>
             <span>@Bản quyền thuộc về haan59.dev</span>
         </div>
