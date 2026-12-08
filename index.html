@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>IDFB – Lấy ID bài viết Facebook từ link</title>
-    <meta name="description" content="Công cụ riêng để lấy ID bài viết, ID trang, ID nhóm Facebook từ link. Chạy ngay trên máy của bạn.">
+    <meta name="description"
+        content="Công cụ riêng để lấy ID bài viết, ID trang, ID nhóm Facebook từ link. Chạy ngay trên máy của bạn.">
     <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,9 +35,14 @@
             --radius: 20px;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
 
         body {
             margin: 0;
@@ -48,48 +54,130 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+        h1,
+        h2,
+        h3 {
+            color: var(--navy);
+            line-height: 1.2;
+            margin: 0;
+            letter-spacing: -.01em;
+        }
 
-        a { color: var(--navy); }
+        a {
+            color: var(--navy);
+        }
 
-        :focus-visible { outline: 3px solid rgba(237, 42, 118, .45); outline-offset: 2px; border-radius: 6px; }
+        :focus-visible {
+            outline: 3px solid rgba(237, 42, 118, .45);
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
 
-        .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        .wrap {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
         /* ---------- Header ---------- */
         .site-header {
-            position: sticky; top: 0; z-index: 20;
+            position: sticky;
+            top: 0;
+            z-index: 20;
             background: rgba(255, 255, 255, .94);
             backdrop-filter: saturate(160%) blur(8px);
             border-bottom: 1px solid var(--line);
         }
 
-        .site-header .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+        .site-header .wrap {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            height: 68px;
+        }
 
-        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; color: var(--navy); }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--navy);
+        }
 
         .brand-mark {
-            width: 36px; height: 36px; border-radius: 10px; background: var(--grad);
-            display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .02em;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--grad);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .02em;
         }
 
-        .nav { display: flex; gap: 4px; margin-left: auto; }
+        .nav {
+            display: flex;
+            gap: 4px;
+            margin-left: auto;
+        }
 
-        .nav a { padding: 8px 12px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--navy); }
+        .nav a {
+            padding: 8px 12px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--navy);
+        }
 
-        .nav a:hover { background: var(--pink-soft); color: var(--pink-deep); }
+        .nav a:hover {
+            background: var(--pink-soft);
+            color: var(--pink-deep);
+        }
 
         .status {
-            display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-            font-size: 13px; font-weight: 600; background: #f3f4f6; color: var(--muted); white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #f3f4f6;
+            color: var(--muted);
+            white-space: nowrap;
         }
 
-        .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+        .status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #9ca3af;
+        }
 
-        .status.on { background: var(--ok-soft); color: var(--ok); }
-        .status.on::before { background: #1aa37f; }
-        .status.off { background: var(--warn-soft); color: var(--warn); }
-        .status.off::before { background: #d99a00; }
+        .status.on {
+            background: var(--ok-soft);
+            color: var(--ok);
+        }
+
+        .status.on::before {
+            background: #1aa37f;
+        }
+
+        .status.off {
+            background: var(--warn-soft);
+            color: var(--warn);
+        }
+
+        .status.off::before {
+            background: #d99a00;
+        }
 
         /* ---------- Hero ---------- */
         .hero {
@@ -101,180 +189,535 @@
         }
 
         .eyebrow {
-            display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff;
-            border: 1px solid var(--pink-line); color: var(--pink-deep); font-size: 13px; font-weight: 700;
-            letter-spacing: .04em; text-transform: uppercase;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--pink-line);
+            color: var(--pink-deep);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
         }
 
-        .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; margin: 18px 0 14px; max-width: 760px; }
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 800;
+            margin: 18px 0 14px;
+            max-width: 760px;
+        }
 
-        .hero h1 em { font-style: normal; color: var(--pink); }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--pink);
+        }
 
-        .hero .lead { font-size: 18px; max-width: 640px; margin: 0 0 32px; }
+        .hero .lead {
+            font-size: 18px;
+            max-width: 640px;
+            margin: 0 0 32px;
+        }
 
         /* ---------- Tool card ---------- */
         .card {
-            background: #fff; border: 1px solid var(--pink-line); border-radius: var(--radius);
-            box-shadow: var(--shadow); padding: 28px;
+            background: #fff;
+            border: 1px solid var(--pink-line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px;
         }
 
-        .field-label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+        .field-label {
+            display: block;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
 
         textarea {
-            width: 100%; min-height: 108px; resize: vertical; padding: 14px 16px; border-radius: 12px;
-            border: 1.5px solid #d1d5db; font: inherit; font-size: 15px; color: var(--ink); background: #fff;
+            width: 100%;
+            min-height: 108px;
+            resize: vertical;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #d1d5db;
+            font: inherit;
+            font-size: 15px;
+            color: var(--ink);
+            background: #fff;
             transition: border-color .15s, box-shadow .15s;
         }
 
-        textarea::placeholder { color: #9ca3af; }
+        textarea::placeholder {
+            color: #9ca3af;
+        }
 
-        textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 45, 120, .14); }
+        textarea:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(255, 45, 120, .14);
+        }
 
-        .field-hint { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+        .field-hint {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 8px 0 0;
+        }
 
-        .field-error { font-size: 14px; color: var(--err); font-weight: 600; margin: 8px 0 0; }
+        .field-error {
+            font-size: 14px;
+            color: var(--err);
+            font-weight: 600;
+            margin: 8px 0 0;
+        }
 
-        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+            align-items: center;
+        }
 
         .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            min-height: 46px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent;
-            font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 0 26px;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
+            font: inherit;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
             transition: transform .12s, box-shadow .15s, background .15s, color .15s;
         }
 
-        .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px -12px rgba(216, 30, 91, .7); }
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -12px rgba(216, 30, 91, .85); }
-        .btn-primary[disabled] { opacity: .65; cursor: progress; transform: none; }
+        .btn-primary {
+            background: var(--grad);
+            color: #fff;
+            box-shadow: 0 10px 26px -12px rgba(216, 30, 91, .7);
+        }
 
-        .btn-ghost { background: #fff; color: var(--navy); border-color: #d1d5db; }
-        .btn-ghost:hover { border-color: var(--navy); }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px -12px rgba(216, 30, 91, .85);
+        }
 
-        .btn-small { min-height: 34px; padding: 0 14px; font-size: 13px; }
+        .btn-primary[disabled] {
+            opacity: .65;
+            cursor: progress;
+            transform: none;
+        }
+
+        .btn-ghost {
+            background: #fff;
+            color: var(--navy);
+            border-color: #d1d5db;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--navy);
+        }
+
+        .btn-small {
+            min-height: 34px;
+            padding: 0 14px;
+            font-size: 13px;
+        }
 
         /* ---------- Results ---------- */
-        .results { margin-top: 24px; }
+        .results {
+            margin-top: 24px;
+        }
 
-        .results-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+        .results-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
 
-        .results-bar h2 { font-size: 18px; margin-right: auto; }
+        .results-bar h2 {
+            font-size: 18px;
+            margin-right: auto;
+        }
 
         .result {
-            border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 12px; background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: 12px;
+            background: #fff;
         }
 
-        .result.is-error { border-color: #f3c1bd; background: var(--err-soft); }
+        .result.is-error {
+            border-color: #f3c1bd;
+            background: var(--err-soft);
+        }
 
-        .result-head { display: flex; gap: 10px; align-items: center; min-width: 0; }
+        .result-head {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            min-width: 0;
+        }
 
-        .result-link { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--muted); }
+        .result-link {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 14px;
+            color: var(--muted);
+        }
 
-        .tag { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e6f1fb; color: #185fa5; }
+        .tag {
+            flex: none;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e6f1fb;
+            color: #185fa5;
+        }
 
-        .tag.wait { background: #f3f4f6; color: var(--muted); }
+        .tag.wait {
+            background: #f3f4f6;
+            color: var(--muted);
+        }
 
-        .tag.err { background: #fff; color: var(--err); }
+        .tag.err {
+            background: #fff;
+            color: var(--err);
+        }
 
-        .result-msg { margin: 10px 0 0; font-size: 14px; }
+        .result-msg {
+            margin: 10px 0 0;
+            font-size: 14px;
+        }
 
-        .result.is-error .result-msg { color: var(--err); }
+        .result.is-error .result-msg {
+            color: var(--err);
+        }
 
-        .result-detail { margin: 6px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+        .result-detail {
+            margin: 6px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
 
-        .result-note { margin: 10px 0 0; font-size: 13px; color: var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 8px; }
+        .result-note {
+            margin: 10px 0 0;
+            font-size: 13px;
+            color: var(--warn);
+            background: var(--warn-soft);
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
 
-        .ids { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
+        .ids {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
 
-        .id-box { background: var(--pink-soft); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+        .id-box {
+            background: var(--pink-soft);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-        .id-box.wide { grid-column: 1 / -1; background: #eef0f9; }
+        .id-box.wide {
+            grid-column: 1 / -1;
+            background: #eef0f9;
+        }
 
-        .id-text { flex: 1; min-width: 0; }
+        .id-text {
+            flex: 1;
+            min-width: 0;
+        }
 
-        .id-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+        .id-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
 
-        .id-value { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 17px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+        .id-value {
+            font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy);
+            overflow-wrap: anywhere;
+        }
 
         .copy {
-            flex: none; border: 1px solid var(--pink-line); background: #fff; color: var(--pink-deep);
-            border-radius: 999px; min-height: 32px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+            flex: none;
+            border: 1px solid var(--pink-line);
+            background: #fff;
+            color: var(--pink-deep);
+            border-radius: 999px;
+            min-height: 32px;
+            padding: 0 12px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
-        .copy:hover { border-color: var(--pink); }
+        .copy:hover {
+            border-color: var(--pink);
+        }
 
-        .copy.done { background: var(--ok-soft); border-color: #b5e0d2; color: var(--ok); }
+        .copy.done {
+            background: var(--ok-soft);
+            border-color: #b5e0d2;
+            color: var(--ok);
+        }
 
         /* ---------- Sections ---------- */
-        section.block { padding: 64px 0; }
+        section.block {
+            padding: 64px 0;
+        }
 
-        section.block.tint { background: #fafafb; border-block: 1px solid var(--line); }
+        section.block.tint {
+            background: #fafafb;
+            border-block: 1px solid var(--line);
+        }
 
-        .section-head { max-width: 640px; margin-bottom: 32px; }
+        .section-head {
+            max-width: 640px;
+            margin-bottom: 32px;
+        }
 
-        .section-head h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; }
+        .section-head h2 {
+            font-size: clamp(24px, 3.4vw, 32px);
+            font-weight: 800;
+        }
 
-        .section-head h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--grad); margin-top: 14px; }
+        .section-head h2::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--grad);
+            margin-top: 14px;
+        }
 
-        .section-head p { margin: 14px 0 0; }
+        .section-head p {
+            margin: 14px 0 0;
+        }
 
-        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
 
-        .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+        .step {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
 
-        .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--pink-soft); color: var(--pink-deep); font-weight: 800; display: grid; place-items: center; margin-bottom: 14px; }
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--pink-soft);
+            color: var(--pink-deep);
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+        }
 
-        .step h3 { font-size: 18px; margin-bottom: 6px; }
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
 
-        .step p { margin: 0; font-size: 15px; }
+        .step p {
+            margin: 0;
+            font-size: 15px;
+        }
 
-        code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .9em; background: #f3f4f6; padding: 2px 6px; border-radius: 6px; color: var(--ink); }
+        code {
+            font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+            font-size: .9em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--ink);
+        }
 
-        .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+        }
 
-        table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 15px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+            font-size: 15px;
+        }
 
-        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th,
+        td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
 
-        th { background: #f9fafb; color: var(--navy); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+        th {
+            background: #f9fafb;
+            color: var(--navy);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
 
-        tr:last-child td { border-bottom: 0; }
+        tr:last-child td {
+            border-bottom: 0;
+        }
 
-        .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .pill {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
 
-        .pill.fast { background: var(--ok-soft); color: var(--ok); }
+        .pill.fast {
+            background: var(--ok-soft);
+            color: var(--ok);
+        }
 
-        .pill.net { background: #e6f1fb; color: #185fa5; }
+        .pill.net {
+            background: #e6f1fb;
+            color: #185fa5;
+        }
 
-        details { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 0 20px; margin-bottom: 12px; }
+        details {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+            padding: 0 20px;
+            margin-bottom: 12px;
+        }
 
-        summary { cursor: pointer; padding: 16px 0; font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+        summary {
+            cursor: pointer;
+            padding: 16px 0;
+            font-weight: 700;
+            color: var(--navy);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
 
-        summary::-webkit-details-marker { display: none; }
+        summary::-webkit-details-marker {
+            display: none;
+        }
 
-        summary::after { content: "+"; color: var(--pink); font-size: 20px; line-height: 1; }
+        summary::after {
+            content: "+";
+            color: var(--pink);
+            font-size: 20px;
+            line-height: 1;
+        }
 
-        details[open] summary::after { content: "–"; }
+        details[open] summary::after {
+            content: "–";
+        }
 
-        details p { margin: 0 0 16px; }
+        details p {
+            margin: 0 0 16px;
+        }
 
-        .site-footer { background: var(--navy-deep); color: #c9cdea; padding: 28px 0; font-size: 14px; }
+        .site-footer {
+            background: var(--navy-deep);
+            color: #c9cdea;
+            padding: 28px 0;
+            font-size: 14px;
+        }
 
-        .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+        .site-footer .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            justify-content: space-between;
+        }
 
-        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
 
         @media (max-width: 760px) {
-            .nav { display: none; }
-            .status { margin-left: auto; }
-            .hero { padding: 36px 0 44px; }
-            .card { padding: 20px; }
-            .btn { flex: 1; }
-            section.block { padding: 44px 0; }
+            .nav {
+                display: none;
+            }
+
+            .status {
+                margin-left: auto;
+            }
+
+            .hero {
+                padding: 36px 0 44px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .btn {
+                flex: 1;
+            }
+
+            section.block {
+                padding: 44px 0;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { transition: none !important; }
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
         }
     </style>
 </head>
@@ -282,7 +725,7 @@
 <body>
     <header class="site-header">
         <div class="wrap">
-            <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ID</span>IDFB</a>
+            <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">HA</span>Đông Đô IVF Center</a>
             <nav class="nav" aria-label="Điều hướng">
                 <a href="#cong-cu">Công cụ</a>
                 <a href="#cach-dung">Cách dùng</a>
@@ -296,9 +739,10 @@
     <main id="top">
         <section class="hero">
             <div class="wrap">
-                <span class="eyebrow">Công cụ riêng · chạy trên máy bạn</span>
+                <span class="eyebrow">@Bản quyền thuộc về haan59.dev</span>
                 <h1>Lấy <em>ID bài viết Facebook</em> từ link, không phụ thuộc trang ngoài</h1>
-                <p class="lead">Dán link bài viết, video, ảnh, nhóm hoặc trang. IDFB trả về ID bài viết, ID chủ bài và dạng đầy đủ để bạn sao chép.</p>
+                <p class="lead">Dán link bài viết, video, ảnh, nhóm hoặc trang. IDFB trả về ID bài viết, ID chủ bài và
+                    dạng đầy đủ để bạn sao chép.</p>
 
                 <div class="card" id="cong-cu">
                     <form id="form" novalidate>
@@ -317,7 +761,8 @@
                     <div class="results" id="results" hidden>
                         <div class="results-bar">
                             <h2>Kết quả</h2>
-                            <button class="btn btn-ghost btn-small" type="button" id="copyAll">Sao chép tất cả ID bài viết</button>
+                            <button class="btn btn-ghost btn-small" type="button" id="copyAll">Sao chép tất cả ID bài
+                                viết</button>
                             <button class="btn btn-ghost btn-small" type="button" id="clear">Xóa kết quả</button>
                         </div>
                         <div id="list" aria-live="polite"></div>
@@ -330,13 +775,16 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>Cách dùng</h2>
-                    <p>Trang này dùng máy chủ riêng của bạn để mở link Facebook, nên không phụ thuộc vào các trang lấy ID công khai.</p>
+                    <p>Trang này dùng máy chủ riêng của bạn để mở link Facebook, nên không phụ thuộc vào các trang lấy
+                        ID công khai.</p>
                 </div>
                 <ol class="steps">
                     <li class="step">
                         <div class="step-num">1</div>
                         <h3>Mở trang</h3>
-                        <p>Bản dùng chung: mở địa chỉ của văn phòng và nhập mã truy cập khi được hỏi. Bản trên máy: nhấp đúp <code>start.bat</code> và giữ cửa sổ đen mở.</p>
+                        <p>Bản dùng chung: mở địa chỉ của văn phòng và nhập mã truy cập khi được hỏi.</p>
+                        <hr>
+                        <p>Bản trên máy: nhấp đúp <code>start.bat</code> và giữ cửa sổ đen mở.</p>
                     </li>
                     <li class="step">
                         <div class="step-num">2</div>
@@ -356,20 +804,50 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>Các dạng link hỗ trợ</h2>
-                    <p>Link đã chứa sẵn ID số được đọc ngay, không cần mạng. Link rút gọn phải mở qua máy chủ cục bộ để Facebook chuyển về link gốc.</p>
+                    <p>Link đã chứa sẵn ID số được đọc ngay, không cần mạng. Link rút gọn phải mở qua máy chủ cục bộ để
+                        Facebook chuyển về link gốc.</p>
                 </div>
                 <div class="table-wrap">
                     <table>
                         <thead>
-                            <tr><th>Dạng link</th><th>Ví dụ</th><th>Cách tra</th></tr>
+                            <tr>
+                                <th>Dạng link</th>
+                                <th>Ví dụ</th>
+                                <th>Cách tra</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Bài viết có ID số</td><td><code>/tentrang/posts/1234…</code>, <code>permalink.php?story_fbid=…&amp;id=…</code></td><td><span class="pill fast">Đọc ngay</span></td></tr>
-                            <tr><td>Bài trong nhóm</td><td><code>/groups/1234…/posts/5678…</code></td><td><span class="pill fast">Đọc ngay</span></td></tr>
-                            <tr><td>Video, reel, ảnh</td><td><code>/watch/?v=…</code>, <code>/reel/…</code>, <code>photo.php?fbid=…</code></td><td><span class="pill fast">Đọc ngay</span></td></tr>
-                            <tr><td>Bài viết dạng pfbid</td><td><code>/tentrang/posts/pfbid0abc…</code></td><td><span class="pill net">Cần máy chủ</span></td></tr>
-                            <tr><td>Link chia sẻ rút gọn</td><td><code>/share/p/…</code>, <code>/share/v/…</code>, <code>fb.watch/…</code></td><td><span class="pill net">Cần máy chủ</span></td></tr>
-                            <tr><td>Trang, cá nhân, nhóm theo tên</td><td><code>facebook.com/tentrang</code>, <code>/groups/tennhom</code></td><td><span class="pill net">Cần máy chủ</span></td></tr>
+                            <tr>
+                                <td>Bài viết có ID số</td>
+                                <td><code>/tentrang/posts/1234…</code>, <code>permalink.php?story_fbid=…&amp;id=…</code>
+                                </td>
+                                <td><span class="pill fast">Đọc ngay</span></td>
+                            </tr>
+                            <tr>
+                                <td>Bài trong nhóm</td>
+                                <td><code>/groups/1234…/posts/5678…</code></td>
+                                <td><span class="pill fast">Đọc ngay</span></td>
+                            </tr>
+                            <tr>
+                                <td>Video, reel, ảnh</td>
+                                <td><code>/watch/?v=…</code>, <code>/reel/…</code>, <code>photo.php?fbid=…</code></td>
+                                <td><span class="pill fast">Đọc ngay</span></td>
+                            </tr>
+                            <tr>
+                                <td>Bài viết dạng pfbid</td>
+                                <td><code>/tentrang/posts/pfbid0abc…</code></td>
+                                <td><span class="pill net">Tra qua máy chủ</span></td>
+                            </tr>
+                            <tr>
+                                <td>Link chia sẻ rút gọn</td>
+                                <td><code>/share/p/…</code>, <code>/share/v/…</code>, <code>fb.watch/…</code></td>
+                                <td><span class="pill net">Tra qua máy chủ</span></td>
+                            </tr>
+                            <tr>
+                                <td>Trang, cá nhân, nhóm theo tên</td>
+                                <td><code>facebook.com/tentrang</code>, <code>/groups/tennhom</code></td>
+                                <td><span class="pill net">Tra qua máy chủ</span></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -383,19 +861,23 @@
                 </div>
                 <details>
                     <summary>Vì sao có link báo “Facebook yêu cầu đăng nhập”?</summary>
-                    <p>Máy chủ cục bộ mở link như một người chưa đăng nhập. Bài riêng tư, bài trong nhóm kín, bài đã xóa hoặc bài giới hạn độ tuổi sẽ bị Facebook chuyển sang trang đăng nhập nên không đọc được ID.</p>
+                    <p>Máy chủ cục bộ mở link như một người chưa đăng nhập. Bài riêng tư, bài trong nhóm kín, bài đã xóa
+                        hoặc bài giới hạn độ tuổi sẽ bị Facebook chuyển sang trang đăng nhập nên không đọc được ID.</p>
                 </details>
                 <details>
                     <summary>“Dạng đầy đủ” là gì?</summary>
-                    <p>Là <code>ID chủ bài_ID bài viết</code> (với bài trong nhóm là <code>ID nhóm_ID bài viết</code>). Nhiều công cụ quảng cáo và tương tác yêu cầu dạng này.</p>
+                    <p>Là <code>ID chủ bài_ID bài viết</code> (với bài trong nhóm là <code>ID nhóm_ID bài viết</code>).
+                        Nhiều công cụ quảng cáo và tương tác yêu cầu dạng này.</p>
                 </details>
                 <details>
                     <summary>Mở trực tiếp file index.html có dùng được không?</summary>
-                    <p>Được, nhưng chỉ đọc được các link đã chứa sẵn ID số. Link pfbid, link chia sẻ rút gọn và link theo tên cần chạy <code>start.bat</code>.</p>
+                    <p>Được, nhưng chỉ đọc được các link đã chứa sẵn ID số. Link pfbid, link chia sẻ rút gọn và link
+                        theo tên cần chạy <code>start.bat</code>.</p>
                 </details>
                 <details>
                     <summary>Tra nhiều link liên tục có sao không?</summary>
-                    <p>Mỗi link cần máy chủ là một lần mở trang Facebook từ mạng nhà bạn. Tra quá dày, Facebook có thể tạm chặn hoặc bắt đăng nhập. Trang tự giãn cách giữa các link và giới hạn 30 link mỗi lần.</p>
+                    <p>Mỗi link cần máy chủ là một lần mở trang Facebook từ mạng nhà bạn. Tra quá dày, Facebook có thể
+                        tạm chặn hoặc bắt đăng nhập. Trang tự giãn cách giữa các link và giới hạn 30 link mỗi lần.</p>
                 </details>
             </div>
         </section>
@@ -403,8 +885,9 @@
 
     <footer class="site-footer">
         <div class="wrap">
-            <span>IDFB · Công cụ cá nhân, chạy cục bộ.</span>
+            <span>IDFB · Công cụ get ID FB cho Đông Đô IVF Center.</span>
             <span>Không liên kết với Facebook hay Meta.</span>
+            <span>@Bản quyền thuộc về haan59.dev</span>
         </div>
     </footer>
 
