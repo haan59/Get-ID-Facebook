@@ -71,6 +71,14 @@ function Resolve-Link([string]$link) {
     $req.UserAgent = $UserAgent
     $req.Accept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
     $req.Headers.Add('Accept-Language', 'vi-VN,vi;q=0.9,en;q=0.8')
+    # The headers a browser sends when you type an address and press Enter.
+    # Facebook answers HTTP 400 "Error" when the Sec-Fetch-* ones are missing.
+    $req.Headers.Add('Cache-Control', 'max-age=0')
+    $req.Headers.Add('Upgrade-Insecure-Requests', '1')
+    $req.Headers.Add('Sec-Fetch-Dest', 'document')
+    $req.Headers.Add('Sec-Fetch-Mode', 'navigate')
+    $req.Headers.Add('Sec-Fetch-Site', 'none')
+    $req.Headers.Add('Sec-Fetch-User', '?1')
     $req.AutomaticDecompression = [Net.DecompressionMethods]::GZip -bor [Net.DecompressionMethods]::Deflate
     $req.AllowAutoRedirect = $true
     $req.MaximumAutomaticRedirections = 8
