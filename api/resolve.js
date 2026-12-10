@@ -32,9 +32,7 @@ const POST_PATTERNS = [
     /"top_level_post_id":"([1-9]\d{4,})"/,
     /"share_fbid":"([1-9]\d{4,})"/,
     /story_fbid=([1-9]\d{4,})/,
-    /"story_fbid":\[?"([1-9]\d{4,})"/,
-    /"video_id":"([1-9]\d{4,})"/,
-    /"videoId":"([1-9]\d{4,})"/
+    /"story_fbid":\[?"([1-9]\d{4,})"/
 ];
 const OWNER_PATTERNS = [
     /"content_owner_id_new":"([1-9]\d{4,})"/,

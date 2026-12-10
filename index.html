@@ -779,8 +779,8 @@
             <div class="wrap">
                 <span class="eyebrow">@Bản quyền thuộc về haan59.dev</span>
                 <h1>Lấy <em>ID bài viết Facebook</em> từ link, không phụ thuộc trang ngoài</h1>
-                <p class="lead">Dán link bài viết, video, ảnh, nhóm hoặc trang. IDFB trả về ID bài viết, ID chủ bài và
-                    dạng đầy đủ để bạn sao chép.</p>
+                <p class="lead">Dán link bài viết, video, ảnh, nhóm hoặc trang. IDFB trả về ID bài viết và ID chủ bài
+                    để bạn sao chép.</p>
 
                 <div class="card" id="cong-cu">
                     <form id="form" novalidate>
@@ -788,7 +788,7 @@
                         <textarea id="links" name="links" spellcheck="false" autocomplete="off"
                             aria-describedby="hint error"
                             placeholder="https://www.facebook.com/tentrang/posts/123456789012345"></textarea>
-                        <p class="field-hint" id="hint">Mỗi dòng một link, tối đa 30 link mỗi lần.</p>
+                        <p class="field-hint" id="hint">Nhấn Enter để lấy ID. Nhiều link: mỗi dòng một link (Shift+Enter để xuống dòng), tối đa 30 link mỗi lần.</p>
                         <p class="field-error" id="error" role="alert" hidden></p>
                         <div class="actions">
                             <button class="btn btn-primary" type="submit" id="submit">Lấy ID</button>
@@ -869,7 +869,7 @@
                             <tr>
                                 <td>Video, reel, ảnh</td>
                                 <td><code>/watch/?v=…</code>, <code>/reel/…</code>, <code>photo.php?fbid=…</code></td>
-                                <td><span class="pill fast">Đọc ngay</span></td>
+                                <td><span class="pill net">Tra qua máy chủ</span></td>
                             </tr>
                             <tr>
                                 <td>Bài viết dạng pfbid</td>
@@ -903,11 +903,6 @@
                         hoặc bài giới hạn độ tuổi sẽ bị Facebook chuyển sang trang đăng nhập nên không đọc được ID.</p>
                 </details>
                 <details>
-                    <summary>“Dạng đầy đủ” là gì?</summary>
-                    <p>Là <code>ID chủ bài_ID bài viết</code> (với bài trong nhóm là <code>ID nhóm_ID bài viết</code>).
-                        Nhiều công cụ quảng cáo và tương tác yêu cầu dạng này.</p>
-                </details>
-                <details>
                     <summary>Mở trực tiếp file index.html có dùng được không?</summary>
                     <p>Được, nhưng chỉ đọc được các link đã chứa sẵn ID số. Link pfbid, link chia sẻ rút gọn và link
                         theo tên cần chạy <code>start.bat</code>.</p>
@@ -936,6 +931,7 @@
             var MAX_LINKS = 30;
             var FB_HOST = /(^|\.)(facebook\.com|fb\.com|fb\.watch|fb\.me)$/i;
             var POST_KINDS = ['post', 'photo', 'video', 'reel'];
+            var MEDIA_LABEL = { video: 'ID video', reel: 'ID reel', photo: 'ID ảnh' };
             var KIND_LABEL = { post: 'Bài viết', photo: 'Ảnh', video: 'Video', reel: 'Reel', group: 'Nhóm', profile: 'Trang / cá nhân' };
             var MESSAGES = {
                 invalid: 'Đây không phải link Facebook hợp lệ.',
@@ -946,6 +942,7 @@
                 server: 'Máy chủ không phản hồi. Thử lại sau; nếu đang chạy trên máy thì kiểm tra cửa sổ start.bat còn mở không.',
                 noid: 'Facebook có trả về trang nhưng không tìm thấy ID trong đó.',
                 locked: 'Chưa có mã truy cập đúng. Bấm Lấy ID lần nữa để nhập lại mã.',
+                mediaOnly: 'Chưa lấy được ID bài viết. Số có sẵn trong link là ID của video / reel / ảnh, không phải ID bài viết.',
                 partial: 'Chưa lấy được đầy đủ. Facebook không trả thêm thông tin cho link này khi chưa đăng nhập.',
                 partialOffline: 'Mới đọc được phần có sẵn trong link. Chạy start.bat để tra phần còn lại.'
             };
@@ -975,7 +972,7 @@
 
             // Reads whatever IDs are already written in the address itself.
             function parseFb(u) {
-                var r = { postId: '', ownerId: '', groupId: '', kind: '' };
+                var r = { postId: '', mediaId: '', ownerId: '', groupId: '', kind: '' };
                 var q = u.searchParams;
                 var seg = u.pathname.split('/').filter(Boolean).map(function (s) {
                     try { return decodeURIComponent(s); } catch (e) { return s; }
@@ -990,11 +987,11 @@
                 if (s0 === 'permalink.php' || s0 === 'story.php') {
                     r.kind = 'post'; r.postId = q.get('story_fbid') || ''; r.ownerId = q.get('id') || '';
                 } else if (s0 === 'photo.php' || s0 === 'photo') {
-                    r.kind = 'photo'; r.postId = q.get('fbid') || '';
+                    r.kind = 'photo'; r.mediaId = q.get('fbid') || '';
                 } else if (s0 === 'watch' || s0 === 'video.php') {
-                    r.kind = 'video'; r.postId = q.get('v') || '';
+                    r.kind = 'video'; r.mediaId = q.get('v') || '';
                 } else if (s0 === 'reel') {
-                    r.kind = 'reel'; r.postId = seg[1] || '';
+                    r.kind = 'reel'; r.mediaId = seg[1] || '';
                 } else if (s0 === 'profile.php') {
                     r.kind = 'profile'; r.ownerId = q.get('id') || '';
                 } else if (s0 === 'people') {
@@ -1009,8 +1006,8 @@
                     r.ownerId = seg[0];
                     var rest = seg.slice(2);
                     if (s1 === 'posts' || s1 === 'permalink') { r.kind = 'post'; r.postId = lastNum(rest); }
-                    else if (s1 === 'videos') { r.kind = 'video'; r.postId = lastNum(rest); }
-                    else if (s1 === 'photos') { r.kind = 'photo'; r.postId = lastNum(rest); }
+                    else if (s1 === 'videos') { r.kind = 'video'; r.mediaId = lastNum(rest); }
+                    else if (s1 === 'photos') { r.kind = 'photo'; r.mediaId = lastNum(rest); }
                     else r.kind = 'profile';
                 }
 
@@ -1018,10 +1015,11 @@
                     r.kind = 'post'; r.postId = q.get('story_fbid');
                     if (!isNum(r.ownerId) && q.get('id')) r.ownerId = q.get('id');
                 }
-                if (!isNum(r.postId) && q.get('fbid')) { r.kind = 'photo'; r.postId = q.get('fbid'); }
+                if (r.kind !== 'post' && !isNum(r.mediaId) && q.get('fbid')) { r.kind = 'photo'; r.mediaId = q.get('fbid'); }
 
                 // Keep numeric IDs only; names and pfbid codes have to be looked up.
-                ['postId', 'ownerId', 'groupId'].forEach(function (k) { if (!isNum(r[k])) r[k] = ''; });
+                // mediaId is the number of the video, reel or photo itself. It is not the post ID.
+                ['postId', 'mediaId', 'ownerId', 'groupId'].forEach(function (k) { if (!isNum(r[k])) r[k] = ''; });
                 return r;
             }
 
@@ -1039,7 +1037,7 @@
 
             function known(kind) { return !!KIND_LABEL[kind]; }
             function isPostKind(kind) { return POST_KINDS.indexOf(kind) !== -1; }
-            function hasAny(r) { return !!(r.postId || r.ownerId || r.groupId); }
+            function hasAny(r) { return !!(r.postId || r.mediaId || r.ownerId || r.groupId); }
             function isComplete(r) {
                 if (!known(r.kind)) return false;
                 if (isPostKind(r.kind) && !r.postId) return false;
@@ -1047,13 +1045,13 @@
             }
 
             function merge(r, d) {
-                var out = { postId: r.postId, ownerId: r.ownerId, groupId: r.groupId, kind: r.kind, loginWall: false };
+                var out = { postId: r.postId, mediaId: r.mediaId, ownerId: r.ownerId, groupId: r.groupId, kind: r.kind, loginWall: false };
                 [d.finalUrl, d.ogUrl].forEach(function (s) {
                     var c = parseAny(s);
                     if (!c) return;
                     if (c.kind === 'login' || c.viaLogin) out.loginWall = true;
                     if (!known(out.kind) && known(c.kind)) out.kind = c.kind;
-                    ['postId', 'ownerId', 'groupId'].forEach(function (k) { if (!out[k] && c[k]) out[k] = c[k]; });
+                    ['postId', 'mediaId', 'ownerId', 'groupId'].forEach(function (k) { if (!out[k] && c[k]) out[k] = c[k]; });
                 });
                 var h = d.html || {};
                 if ((isPostKind(out.kind) || !known(out.kind)) && !out.postId && isNum(h.postId)) out.postId = h.postId;
@@ -1118,10 +1116,10 @@
                         tag.textContent = KIND_LABEL[r.kind] || 'Facebook';
                         var ids = el('div', 'ids');
                         if (r.postId) { ids.appendChild(idBox('ID bài viết', r.postId)); postIds.push(r.postId); }
+                        // The video / reel / photo number is only shown when the post ID could not be found.
+                        if (r.mediaId && !r.postId) ids.appendChild(idBox(MEDIA_LABEL[r.kind] || 'ID video / ảnh', r.mediaId));
                         if (r.ownerId) ids.appendChild(idBox(isPostKind(r.kind) ? 'ID chủ bài' : 'ID trang / cá nhân', r.ownerId));
                         if (r.groupId) ids.appendChild(idBox('ID nhóm', r.groupId));
-                        var parent = r.groupId || r.ownerId;
-                        if (r.postId && parent) ids.appendChild(idBox('Dạng đầy đủ', parent + '_' + r.postId, true));
                         root.appendChild(ids);
                         if (note) root.appendChild(el('p', 'result-note', note));
                     },
@@ -1162,15 +1160,16 @@
                 if (!u) { row.fail(MESSAGES.invalid); return Promise.resolve(false); }
                 var r = parseFb(u);
                 if (isComplete(r)) { row.done(r); return Promise.resolve(false); }
+                var mediaOnly = function (x, msg) { return (isPostKind(x.kind) && !x.postId && x.mediaId) ? MESSAGES.mediaOnly + ' ' + msg : msg; };
                 if (!serverOn) {
-                    if (hasAny(r)) row.done(r, MESSAGES.partialOffline); else row.fail(MESSAGES.offline);
+                    if (hasAny(r)) row.done(r, mediaOnly(r, MESSAGES.partialOffline)); else row.fail(MESSAGES.offline);
                     return Promise.resolve(false);
                 }
                 return callResolve(u.href)
                     .then(function (d) {
                         if (!d.ok) {
                             var msg = MESSAGES[d.error] || MESSAGES.server;
-                            if (hasAny(r)) row.done(r, msg); else row.fail(msg);
+                            if (hasAny(r)) row.done(r, mediaOnly(r, msg)); else row.fail(msg);
                             return true;
                         }
                         var m = merge(r, d);
@@ -1178,11 +1177,11 @@
                             var detail = 'Chi tiết: HTTP ' + d.status + ' · ' + (d.size || 0) + ' ký tự · tiêu đề “' + (d.title || '') + '” · ' + (d.finalUrl || '');
                             row.fail(m.loginWall ? MESSAGES.login : MESSAGES.noid, detail);
                         }
-                        else row.done(m, isComplete(m) ? '' : (m.loginWall ? MESSAGES.login : MESSAGES.partial));
+                        else row.done(m, isComplete(m) ? '' : mediaOnly(m, m.loginWall ? MESSAGES.login : MESSAGES.partial));
                         return true;
                     })
                     .catch(function () {
-                        if (hasAny(r)) row.done(r, MESSAGES.server); else row.fail(MESSAGES.server);
+                        if (hasAny(r)) row.done(r, mediaOnly(r, MESSAGES.server)); else row.fail(MESSAGES.server);
                         return true;
                     });
             }
@@ -1219,6 +1218,13 @@
             });
 
             input.addEventListener('input', function () { if (!errorEl.hidden) showError(''); });
+
+            // Enter = bấm "Lấy ID". Shift+Enter xuống dòng để nhập thêm link.
+            input.addEventListener('keydown', function (e) {
+                if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+                e.preventDefault();
+                if (!submitBtn.disabled) submitBtn.click();
+            });
 
             $('paste').addEventListener('click', function () {
                 if (!navigator.clipboard || !navigator.clipboard.readText) {
