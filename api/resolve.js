@@ -108,13 +108,23 @@ async function resolveLink(link) {
     if (!isAllowed(url)) return { ok: false, error: 'bad_host' };
 
     const jar = new Map();
+    // Optional: FB_COOKIE holds the cookie of a spare Facebook account ("c_user=...; xs=...").
+    // With it the link is opened as that account instead of anonymously.
+    const account = new Map();
+    for (const pair of String(process.env.FB_COOKIE || '').split(';')) {
+        const eq = pair.indexOf('=');
+        if (eq > 0 && pair.slice(eq + 1).trim()) account.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
+    }
     try {
         for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
             if (!isAllowed(url)) return { ok: false, error: 'left_facebook', finalUrl: url.href };
             url.protocol = 'https:';
 
             const headers = Object.assign({}, BASE_HEADERS);
-            if (jar.size) headers.Cookie = [...jar].map(([k, v]) => k + '=' + v).join('; ');
+            // The account cookie goes to facebook.com only, never to the other allowed hosts.
+            const cookies = new Map(/(^|\.)facebook\.com$/i.test(url.hostname) ? account : []);
+            for (const [k, v] of jar) cookies.set(k, v);
+            if (cookies.size) headers.Cookie = [...cookies].map(([k, v]) => k + '=' + v).join('; ');
 
             const resp = await getOnce(url, headers);
 
@@ -133,6 +143,7 @@ async function resolveLink(link) {
             const html = resp.body;
             return {
                 ok: true,
+                account: account.size > 0,
                 status: resp.status,
                 finalUrl: url.href,
                 size: html.length,

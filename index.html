@@ -779,7 +779,7 @@
             <div class="wrap">
                 <span class="eyebrow">@Bản quyền thuộc về haan59.dev</span>
                 <h1>Lấy <em>ID bài viết Facebook</em> từ link, không phụ thuộc trang ngoài</h1>
-                <p class="lead">Dán link bài viết, video, ảnh, nhóm hoặc trang. IDFB trả về ID bài viết và ID chủ bài
+                <p class="lead">Dán link bài viết, video, ảnh, nhóm hoặc trang. IDFB trả về ID bài viết
                     để bạn sao chép.</p>
 
                 <div class="card" id="cong-cu">
@@ -931,7 +931,6 @@
             var MAX_LINKS = 30;
             var FB_HOST = /(^|\.)(facebook\.com|fb\.com|fb\.watch|fb\.me)$/i;
             var POST_KINDS = ['post', 'photo', 'video', 'reel'];
-            var MEDIA_LABEL = { video: 'ID video', reel: 'ID reel', photo: 'ID ảnh' };
             var KIND_LABEL = { post: 'Bài viết', photo: 'Ảnh', video: 'Video', reel: 'Reel', group: 'Nhóm', profile: 'Trang / cá nhân' };
             var MESSAGES = {
                 invalid: 'Đây không phải link Facebook hợp lệ.',
@@ -942,9 +941,7 @@
                 server: 'Máy chủ không phản hồi. Thử lại sau; nếu đang chạy trên máy thì kiểm tra cửa sổ start.bat còn mở không.',
                 noid: 'Facebook có trả về trang nhưng không tìm thấy ID trong đó.',
                 locked: 'Chưa có mã truy cập đúng. Bấm Lấy ID lần nữa để nhập lại mã.',
-                mediaOnly: 'Chưa lấy được ID bài viết. Số có sẵn trong link là ID của video / reel / ảnh, không phải ID bài viết.',
-                partial: 'Chưa lấy được đầy đủ. Facebook không trả thêm thông tin cho link này khi chưa đăng nhập.',
-                partialOffline: 'Mới đọc được phần có sẵn trong link. Chạy start.bat để tra phần còn lại.'
+                noPost: 'Không lấy được ID bài viết. Máy chủ mở link như một người chưa đăng nhập Facebook, và với link này Facebook không trả về ID bài viết cho người chưa đăng nhập.'
             };
 
             var $ = function (id) { return document.getElementById(id); };
@@ -1037,11 +1034,28 @@
 
             function known(kind) { return !!KIND_LABEL[kind]; }
             function isPostKind(kind) { return POST_KINDS.indexOf(kind) !== -1; }
-            function hasAny(r) { return !!(r.postId || r.mediaId || r.ownerId || r.groupId); }
+            // A post, video, reel or photo link is answered by its post ID alone;
+            // a page, profile or group link by that page's or group's ID.
             function isComplete(r) {
                 if (!known(r.kind)) return false;
-                if (isPostKind(r.kind) && !r.postId) return false;
+                if (isPostKind(r.kind)) return !!r.postId;
                 return !!(r.ownerId || r.groupId);
+            }
+
+            // Other addresses of the same video or reel, tried when the first one gives no post ID.
+            function lookupUrls(u, r) {
+                var list = [u.href];
+                if (r.mediaId && (r.kind === 'reel' || r.kind === 'video')) {
+                    [
+                        'https://www.facebook.com/watch/?v=' + r.mediaId,
+                        'https://www.facebook.com/reel/' + r.mediaId,
+                        'https://www.facebook.com/' + r.mediaId
+                    ].forEach(function (s) {
+                        var same = list.some(function (x) { return x.replace(/\/+$/, '') === s.replace(/\/+$/, ''); });
+                        if (!same && list.length < 3) list.push(s);
+                    });
+                }
+                return list;
             }
 
             function merge(r, d) {
@@ -1116,10 +1130,10 @@
                         tag.textContent = KIND_LABEL[r.kind] || 'Facebook';
                         var ids = el('div', 'ids');
                         if (r.postId) { ids.appendChild(idBox('ID bài viết', r.postId)); postIds.push(r.postId); }
-                        // The video / reel / photo number is only shown when the post ID could not be found.
-                        if (r.mediaId && !r.postId) ids.appendChild(idBox(MEDIA_LABEL[r.kind] || 'ID video / ảnh', r.mediaId));
-                        if (r.ownerId) ids.appendChild(idBox(isPostKind(r.kind) ? 'ID chủ bài' : 'ID trang / cá nhân', r.ownerId));
-                        if (r.groupId) ids.appendChild(idBox('ID nhóm', r.groupId));
+                        if (!isPostKind(r.kind)) {
+                            if (r.ownerId) ids.appendChild(idBox('ID trang / cá nhân', r.ownerId));
+                            if (r.groupId) ids.appendChild(idBox('ID nhóm', r.groupId));
+                        }
                         root.appendChild(ids);
                         if (note) root.appendChild(el('p', 'result-note', note));
                     },
@@ -1160,30 +1174,38 @@
                 if (!u) { row.fail(MESSAGES.invalid); return Promise.resolve(false); }
                 var r = parseFb(u);
                 if (isComplete(r)) { row.done(r); return Promise.resolve(false); }
-                var mediaOnly = function (x, msg) { return (isPostKind(x.kind) && !x.postId && x.mediaId) ? MESSAGES.mediaOnly + ' ' + msg : msg; };
-                if (!serverOn) {
-                    if (hasAny(r)) row.done(r, mediaOnly(r, MESSAGES.partialOffline)); else row.fail(MESSAGES.offline);
-                    return Promise.resolve(false);
+                if (!serverOn) { row.fail(MESSAGES.offline); return Promise.resolve(false); }
+
+                var urls = lookupUrls(u, r);
+                var cur = r, wall = false, details = [];
+
+                function finish() {
+                    if (isComplete(cur)) { row.done(cur); return true; }
+                    var msg = wall ? MESSAGES.login : (isPostKind(cur.kind) ? MESSAGES.noPost : MESSAGES.noid);
+                    row.fail(msg, details.length ? 'Chi tiết: ' + details.join(' | ') : '');
+                    return true;
                 }
-                return callResolve(u.href)
-                    .then(function (d) {
+
+                function step(i) {
+                    return callResolve(urls[i]).then(function (d) {
                         if (!d.ok) {
-                            var msg = MESSAGES[d.error] || MESSAGES.server;
-                            if (hasAny(r)) row.done(r, mediaOnly(r, msg)); else row.fail(msg);
-                            return true;
+                            if (i === 0) { row.fail(MESSAGES[d.error] || MESSAGES.server); return true; }
+                            details.push('lần ' + (i + 1) + ': ' + (d.error || 'lỗi'));
+                        } else {
+                            cur = merge(cur, d);
+                            if (cur.loginWall) wall = true;
+                            details.push((d.account ? 'có tài khoản' : 'ẩn danh') + ' · HTTP ' + d.status + ' · ' + (d.size || 0) + ' ký tự · tiêu đề “' + (d.title || '') + '” · ' + (d.finalUrl || ''));
                         }
-                        var m = merge(r, d);
-                        if (!hasAny(m)) {
-                            var detail = 'Chi tiết: HTTP ' + d.status + ' · ' + (d.size || 0) + ' ký tự · tiêu đề “' + (d.title || '') + '” · ' + (d.finalUrl || '');
-                            row.fail(m.loginWall ? MESSAGES.login : MESSAGES.noid, detail);
-                        }
-                        else row.done(m, isComplete(m) ? '' : mediaOnly(m, m.loginWall ? MESSAGES.login : MESSAGES.partial));
-                        return true;
-                    })
-                    .catch(function () {
-                        if (hasAny(r)) row.done(r, mediaOnly(r, MESSAGES.server)); else row.fail(MESSAGES.server);
-                        return true;
+                        if (isComplete(cur) || i + 1 >= urls.length) return finish();
+                        return wait(500).then(function () { return step(i + 1); });
                     });
+                }
+
+                return step(0).catch(function () {
+                    if (details.length) return finish();
+                    row.fail(MESSAGES.server);
+                    return true;
+                });
             }
 
             function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }

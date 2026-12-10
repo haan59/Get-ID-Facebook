@@ -81,6 +81,24 @@ function Resolve-Link([string]$link) {
     $req.AllowAutoRedirect = $true
     $req.MaximumAutomaticRedirections = 8
     $req.CookieContainer = New-Object Net.CookieContainer
+    # Optional: fb-cookie.txt next to this file holds the cookie of a spare Facebook account
+    # ("c_user=...; xs=..."). With it the link is opened as that account instead of anonymously.
+    # The cookies are scoped to facebook.com, so they are never sent to any other host.
+    $account = $false
+    $cookieFile = Join-Path $root 'fb-cookie.txt'
+    if (Test-Path -LiteralPath $cookieFile -PathType Leaf) {
+        foreach ($pair in ([IO.File]::ReadAllText($cookieFile) -split ';')) {
+            $eq = $pair.IndexOf('=')
+            if ($eq -lt 1) { continue }
+            $name  = $pair.Substring(0, $eq).Trim()
+            $value = $pair.Substring($eq + 1).Trim()
+            if (-not $name -or -not $value) { continue }
+            try {
+                $req.CookieContainer.Add((New-Object Net.Cookie($name, $value, '/', '.facebook.com')))
+                $account = $true
+            } catch { }
+        }
+    }
     $req.Timeout = 20000
     $req.ReadWriteTimeout = 20000
 
@@ -119,6 +137,7 @@ function Resolve-Link([string]$link) {
 
     return @{
         ok       = $true
+        account  = $account
         status   = $status
         size     = $html.Length
         title    = $title
